@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.5] - 2026-12-28
+
+### Fixed
+- Parsed prerelease and build metadata in pinned GitHub Actions version comments (e.g., `# v0.10.0-rc1`).
+
+### Changed
+- Migrated Charmbracelet TUI dependencies (`bubbles`, `bubbletea`, `lipgloss`) to v2 and updated `modelcontextprotocol/go-sdk`, `golang.org/x/mod`, and `golang.org/x/term`.
+- Updated pre-commit hooks and pinned GitHub Actions versions in `.github/workflows/ci.yml`.
+
 ## [0.10.4] - 2026-11-20
 
 ### Fixed
@@ -279,7 +288,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Concurrent GitHub API client with tag caching and rate-limiting support.
 - Falling back to the GitHub CLI (`gh`) token if no explicit token or env variable is set.
 
-[Unreleased]: https://github.com/lynicis/actup/compare/v0.10.4...HEAD
+[Unreleased]: https://github.com/lynicis/actup/compare/v0.10.5...HEAD
+[0.10.5]: https://github.com/lynicis/actup/releases/tag/v0.10.5
 [0.10.4]: https://github.com/lynicis/actup/releases/tag/v0.10.4
 [0.10.3]: https://github.com/lynicis/actup/releases/tag/v0.10.3
 [0.10.2]: https://github.com/lynicis/actup/releases/tag/v0.10.2
