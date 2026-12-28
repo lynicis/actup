@@ -6,9 +6,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/charmbracelet/bubbles/spinner"
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/bubbles/v2/spinner"
+	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
 
 	"github.com/lynicis/actup/internal/breakingchanges"
 	"github.com/lynicis/actup/internal/config"
@@ -131,7 +131,7 @@ func Run(actions []parser.ActionRef, paths []string, token string, dryRun bool, 
 		statusMsg:  "Scanning workflow files...",
 	}
 
-	p := tea.NewProgram(m, tea.WithAltScreen())
+	p := tea.NewProgram(m)
 
 	_, err := p.Run()
 	return err
@@ -160,20 +160,23 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	return m, nil
 }
 
-func (m model) View() string {
+func (m model) View() tea.View {
+	var content string
 	switch m.state {
 	case stateLoading:
-		return m.viewLoading()
+		content = m.viewLoading()
 	case stateChecklist:
-		return m.viewChecklist()
+		content = m.viewChecklist()
 	case stateDetail:
-		return m.viewDetail()
+		content = m.viewDetail()
 	case stateProgress:
-		return m.viewProgress()
+		content = m.viewProgress()
 	case stateSummary:
-		return m.viewSummary()
+		content = m.viewSummary()
 	}
-	return ""
+	v := tea.NewView(content)
+	v.AltScreen = true
+	return v
 }
 
 func (m model) updateLoading(msg tea.Msg) (tea.Model, tea.Cmd) {
@@ -192,7 +195,7 @@ func (m model) updateLoading(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 func (m model) updateChecklist(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
-	case tea.KeyMsg:
+	case tea.KeyPressMsg:
 		switch msg.String() {
 		case "ctrl+c", "q":
 			m.quitting = true
@@ -223,7 +226,7 @@ func (m model) updateChecklist(msg tea.Msg) (tea.Model, tea.Cmd) {
 				m.cursor++
 			}
 			return m, nil
-		case " ":
+		case "space":
 			if m.cursor >= 0 && m.cursor < len(m.items) {
 				item := &m.items[m.cursor]
 				if !item.UpToDate && !item.APIError {
@@ -244,7 +247,7 @@ func (m model) updateChecklist(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 func (m model) updateDetail(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
-	case tea.KeyMsg:
+	case tea.KeyPressMsg:
 		switch msg.String() {
 		case "esc", "q":
 			m.state = stateChecklist
@@ -267,7 +270,7 @@ func (m model) updateProgress(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 func (m model) updateSummary(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
-	case tea.KeyMsg:
+	case tea.KeyPressMsg:
 		if msg.String() == "ctrl+c" || msg.String() == "q" {
 			return m, tea.Quit
 		}

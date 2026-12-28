@@ -5,15 +5,18 @@
       "type": "http",
       "url": "https://mcp.producthunt.com/mcp"
     },
-    "actup": {
-      "type": "stdio",
-      "command": "go",
-      "args": ["run", ".", "mcp"]
-    },
-    "gopls": {
-      "type": "stdio",
-      "command": "gopls",
-      "args": ["mcp"]
+    "graphify": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--with",
+        "graphifyy",
+        "--with",
+        "mcp",
+        "-m",
+        "graphify.serve",
+        "${workspace.path}/graphify-out/graph.json"
+      ]
     }
   }
 }

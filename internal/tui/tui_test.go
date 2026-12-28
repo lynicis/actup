@@ -4,10 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/charmbracelet/bubbles/spinner"
-	tea "github.com/charmbracelet/bubbletea"
-	"github.com/charmbracelet/lipgloss"
-	"github.com/muesli/termenv"
+	"charm.land/bubbles/v2/spinner"
+	tea "charm.land/bubbletea/v2"
 
 	"github.com/lynicis/actup/internal/breakingchanges"
 	"github.com/lynicis/actup/internal/parser"
@@ -78,7 +76,7 @@ func TestUpdateLoadingIgnoresOtherMessages(t *testing.T) {
 		state: stateLoading,
 	}
 
-	newModel, cmd := m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("q")})
+	newModel, cmd := m.Update(tea.KeyPressMsg{Code: 'q', Text: "q"})
 	updatedModel, ok := newModel.(model)
 	if !ok {
 		t.Fatalf("expected Update to return a model, got %T", newModel)
@@ -140,14 +138,14 @@ func TestUpdateChecklistTogglesSelection(t *testing.T) {
 	}
 
 	// Toggle cursor item (index 1) with space
-	newModel, _ := m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune(" ")})
+	newModel, _ := m.Update(tea.KeyPressMsg{Code: ' ', Text: " "})
 	updated := newModel.(model)
 	if !updated.items[1].Selected {
 		t.Errorf("expected item 1 to be selected after space toggle")
 	}
 
 	// Select none with 'n'
-	newModel, _ = updated.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("n")})
+	newModel, _ = updated.Update(tea.KeyPressMsg{Code: 'n', Text: "n"})
 	updated = newModel.(model)
 	if updated.items[0].Selected || updated.items[1].Selected {
 		t.Errorf("expected all items to be unselected after 'n'")
@@ -163,7 +161,7 @@ func TestUpdateChecklistInfoOpensDetailsWithoutWarnings(t *testing.T) {
 		cursor: 0,
 	}
 
-	newModel, _ := m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("i")})
+	newModel, _ := m.Update(tea.KeyPressMsg{Code: 'i', Text: "i"})
 	updated := newModel.(model)
 
 	if updated.state != stateDetail {
@@ -313,7 +311,7 @@ func TestViewChecklistRendering(t *testing.T) {
 	// Check that version arrows appear at exactly the same column position
 	arrowPositions := make(map[int]int)
 	for i, line := range dataLines {
-		pos := strings.Index(line, "→")
+		pos := strings.Index(stripANSI(line), "→")
 		if pos == -1 {
 			t.Fatalf("line %d missing arrow: %q", i, line)
 		}
@@ -339,10 +337,6 @@ func TestViewChecklistRendering(t *testing.T) {
 }
 
 func TestViewChecklistCursorHighlight(t *testing.T) {
-	oldProfile := lipgloss.ColorProfile()
-	lipgloss.SetColorProfile(termenv.TrueColor)
-	defer lipgloss.SetColorProfile(oldProfile)
-
 	m := model{
 		state: stateChecklist,
 		items: []ActionItem{
