@@ -50,8 +50,9 @@ var withRegex = regexp.MustCompile(`^with:\s*(.*)$`)
 // withKeyRegex matches one key in a block map.
 var withKeyRegex = regexp.MustCompile(`^\s*([^:#][^:#]*?)\s*:`)
 
-// commentVersion accepts a strict leading version: "# v4", "# v4.2.2".
-var commentVersion = regexp.MustCompile(`^(v?\d+(?:\.\d+){0,2})\b`)
+// commentVersion accepts a strict leading version, including optional semver
+// prerelease and build metadata: "# v4", "# v4.2.2", "# v0.10.0-rc1".
+var commentVersion = regexp.MustCompile(`^(v?\d+(?:\.\d+){0,2}(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)\b`)
 
 func ExtractActions(_ context.Context, files []string) ([]ActionRef, error) {
 	var actions []ActionRef

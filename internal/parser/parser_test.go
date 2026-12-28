@@ -241,6 +241,10 @@ jobs:
       - uses: "actions/upload-artifact@v4"
       - uses: actions/checkout@${{ matrix.version }}
       - uses:		actions/github-script@ABCDEF0123456789ABCDEF0123456789ABCDEF01    # v7
+      - uses: zizmorcore/zizmor-action@7bb00a7818c4d515db0e8288a84e3d9d643647d0 # v0.10.0-rc1
+      - uses: zizmorcore/zizmor-action@7bb00a7818c4d515db0e8288a84e3d9d643647d0 # v0.10.0-rc.1
+      - uses: zizmorcore/zizmor-action@7bb00a7818c4d515db0e8288a84e3d9d643647d0 # v1.2.3-alpha.1+build.123
+      - uses: zizmorcore/zizmor-action@7bb00a7818c4d515db0e8288a84e3d9d643647d0 # v0.10.0 - pinned
 `
 	if err := os.WriteFile(workflowPath, []byte(content), 0644); err != nil {
 		t.Fatalf("failed to write workflow: %v", err)
@@ -261,6 +265,10 @@ jobs:
 		{"osv-scanner-action", "google/osv-scanner-action/osv-scanner-action", "a345acffa64b0eaede81a3d9aae6141214d9c8fc", "a345acffa64b0eaede81a3d9aae6141214d9c8fc", "v2.6.0"},
 		{"upload-artifact", "actions/upload-artifact", "v4", "", ""},
 		{"github-script", "actions/github-script", "ABCDEF0123456789ABCDEF0123456789ABCDEF01", "abcdef0123456789abcdef0123456789abcdef01", "v7"},
+		{"zizmor-action", "zizmorcore/zizmor-action", "7bb00a7818c4d515db0e8288a84e3d9d643647d0", "7bb00a7818c4d515db0e8288a84e3d9d643647d0", "v0.10.0-rc1"},
+		{"zizmor-action", "zizmorcore/zizmor-action", "7bb00a7818c4d515db0e8288a84e3d9d643647d0", "7bb00a7818c4d515db0e8288a84e3d9d643647d0", "v0.10.0-rc.1"},
+		{"zizmor-action", "zizmorcore/zizmor-action", "7bb00a7818c4d515db0e8288a84e3d9d643647d0", "7bb00a7818c4d515db0e8288a84e3d9d643647d0", "v1.2.3-alpha.1+build.123"},
+		{"zizmor-action", "zizmorcore/zizmor-action", "7bb00a7818c4d515db0e8288a84e3d9d643647d0", "7bb00a7818c4d515db0e8288a84e3d9d643647d0", "v0.10.0"},
 	}
 
 	if len(actions) != len(want) {

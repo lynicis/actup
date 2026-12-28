@@ -20,9 +20,9 @@ actions:
   github/codeql-action: v4
   gitleaks/gitleaks-action: v3
   golang/govulncheck-action: v1
-  golangci/golangci-lint-action: v9
+  golangci/golangci-lint-action: v10
   goreleaser/goreleaser-action: v7
   hadolint/hadolint-action: v3.5.0
-  securego/gosec: v2.30.0
+  securego/gosec: v2.31.0
   sigstore/cosign-installer: v4.1.3
-  zizmorcore/zizmor-action: v0.8.1
+  zizmorcore/zizmor-action: v0.10.0-rc1

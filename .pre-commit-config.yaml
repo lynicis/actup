@@ -20,7 +20,7 @@ repos:
       - id: go-mod-tidy
 
   - repo: https://github.com/golangci/golangci-lint
-    rev: v2.15.0
+    rev: v2.16.0
     hooks:
       - id: golangci-lint
 
@@ -29,8 +29,8 @@ repos:
       - id: actup-check
         name: Check GitHub Actions versions
         description: Ensures GitHub Actions workflow files reference the latest versions.
-        entry: actup outdated
-        language: golang
+        entry: go run . outdated
+        language: system
         types: [yaml]
         pass_filenames: false
 
